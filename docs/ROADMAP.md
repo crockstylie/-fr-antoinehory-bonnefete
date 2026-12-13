@@ -48,7 +48,7 @@ Légende : `[x]` Terminé | `[/]` En cours | `[ ]` À faire
 
 ---
 
-## Phase 4 : Personnalisation des Skins du Widget & Rendu Vectoriel/Canvas (`v1.3.0`)
+## Phase 4 : Personnalisation des Skins du Widget & Rendu Vectoriel/Canvas (`v1.4.0`)
 > **Objectif** : Corriger définitivement le rendu cassé/déformé du fond bleu actuel (`widget_background.png`, 10,7 Mo) via un rendu procédural `Canvas` net et adaptatif à tous les ratios, et permettre à l'utilisateur de personnaliser l'apparence du widget depuis les Paramètres.
 
 - [x] **Modèle de configuration & Persistance (`DataStore`)** :

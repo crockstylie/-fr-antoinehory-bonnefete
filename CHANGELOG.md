@@ -4,7 +4,7 @@ Toutes les modifications notables apportées à ce projet sont documentées dans
 
 ---
 
-## [1.3.0] - 2026-12-13
+## [1.4.0] - 2026-12-13
 
 ### ✨ Ajouté
 - **Personnalisation complète du widget** depuis l'écran **Paramètres** (`MainScreen` désormais scrollable avec `WidgetCustomizationSection`) :
@@ -25,6 +25,13 @@ Toutes les modifications notables apportées à ce projet sont documentées dans
 
 ### 🐛 Corrigé
 - **Contraste de la bordure du titre « Bonne Fête ! »** : Correction du seuil de luminance qui appliquait un contour crème clair au lieu de noir profond autour de l'or vieilli (`#D4AF37`, luminance `0.4493`), et découplage de la couleur du titre par rapport à la couleur du cadre.
+
+---
+
+## [1.3.0] - 2026-12-13 *(version `versionCode = 4` publiée sur le Store)*
+
+### 🐛 Corrigé
+- Corrections de bugs divers et stabilisation.
 
 ---
 

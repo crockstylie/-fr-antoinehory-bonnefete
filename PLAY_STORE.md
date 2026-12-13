@@ -57,9 +57,9 @@ Ne manquez plus jamais l'occasion de souhaiter une bonne fête à vos proches ! 
 • Aucune publicité, aucun compte requis.
 ```
 
-### Notes de version (`1.3.0`) *(voir aussi `docs/RELEASE_NOTE_PLAY_CONSOLE.md`)*
+### Notes de version (`1.4.0`) *(voir aussi `docs/RELEASE_NOTE_PLAY_CONSOLE.md`)*
 ```text
-✨ Nouveautés 1.3.0 :
+✨ Nouveautés 1.4.0 :
 • Nouveau rendu vectoriel net pour le widget : fleurs de lys précises, cadre adapté à toutes les tailles (sans déformation) et appli ~10 Mo plus légère !
 • Personnalisation complète dans les Paramètres : 6 thèmes (dont Parchemin d'Abbaye et Verre Givré), 5 polices, couleurs libres (fond, titre, prénom, bordure du texte, cadre), opacité et ornements, avec aperçu en direct.
 • Contraste corrigé pour un titre « Bonne Fête ! » parfaitement lisible.
@@ -100,9 +100,9 @@ Never miss a chance to wish a Happy Name Day ("Bonne Fête") to your friends and
 • Contact matching runs strictly locally on your device. No personal data ever leaves your phone.
 ```
 
-### Release Notes (`1.3.0`) *(see also `docs/RELEASE_NOTE_PLAY_CONSOLE.md`)*
+### Release Notes (`1.4.0`) *(see also `docs/RELEASE_NOTE_PLAY_CONSOLE.md`)*
 ```text
-✨ What's new in version 1.3.0:
+✨ What's new in version 1.4.0:
 • New crisp vector widget rendering: sharp fleur-de-lis pattern, border fitted to every size (no more cropping or distortion), and a ~10 MB smaller app!
 • Full widget customization in Settings: 6 preset themes (including Abbey Parchment & Frosted Glass), 5 fonts, custom colors (background, title, name, text outline & frame), opacity slider, and ornaments with live preview.
 • Improved contrast for a crisp, highly legible "Bonne Fête!" title.

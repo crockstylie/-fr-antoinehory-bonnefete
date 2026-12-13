@@ -98,13 +98,13 @@ fr.antoinehory.bonnefete/
 | `docs/CODING_STANDARDS.md` | Standards de code Kotlin/Compose/Glance et bonnes pratiques Room/Alarms/Contacts | Actif |
 | `docs/ROADMAP.md` | Suivi d'avancement par phases | Actif |
 | `docs/DECISIONS.md` | Journal des décisions d'architecture (ADR-001 à ADR-008) | Actif |
-| `PLAY_STORE.md` | Fiche Google Play Store complète et notes de version (`1.3.0`) | Actif |
+| `PLAY_STORE.md` | Fiche Google Play Store complète et notes de version (`1.4.0`) | Actif |
 | `docs/RELEASE_NOTE_PLAY_CONSOLE.md` | Notes de version multi-langues prêtes à coller dans la Google Play Console (`fr-FR`, `en-US`, `en-GB`) | Actif |
 | `README.md` | Présentation du projet, fonctionnalités et commandes Gradle | Actif |
-| `CHANGELOG.md` | Historique détaillé des versions (`1.0.0`, `1.1.0`, `1.2.0`, `1.3.0`) | Actif |
+| `CHANGELOG.md` | Historique détaillé des versions (`1.0.0`, `1.1.0`, `1.2.0`, `1.3.0`, `1.4.0`) | Actif |
 | `POLITIQUE_DE_CONFIDENTIALITE.md` | Politique de confidentialité (traitement 100 % local des contacts) | Actif |
 | `gradle/libs.versions.toml` | Catalogue des dépendances (AGP 9.2.0, Kotlin 2.2.10, Hilt 2.59.2, Room 2.8.4, Glance 1.1.1, Work 2.11.2) | Actif |
-| `app/build.gradle.kts` | Configuration du module `:app` (`compileSdk = 37`, `targetSdk = 37`, `minSdk = 26`, `versionCode = 4`, `versionName = "1.3.0"`) | Actif |
+| `app/build.gradle.kts` | Configuration du module `:app` (`compileSdk = 37`, `targetSdk = 37`, `minSdk = 26`, `versionCode = 5`, `versionName = "1.4.0"`) | Actif |
 | `app/proguard-rules.pro` | Règles R8/ProGuard (conservation du constructeur sans argument des `ActionCallback` Glance) | Actif |
 | `app/src/main/AndroidManifest.xml` | Permissions (`READ_CONTACTS`, `POST_NOTIFICATIONS`, `USE_EXACT_ALARM`, `RECEIVE_BOOT_COMPLETED`), Activity, Receivers et Provider | Actif |
 | `app/src/main/assets/saints.json` | Calendrier complet des saints par mois (`january` à `december`) | Actif |
@@ -161,7 +161,7 @@ fr.antoinehory.bonnefete/
     - Comparaison par **égalité stricte de token** : `"clement"` matche `["clement", "dupont"]`, mais ne matche **jamais** `["clementine", "dupont"]` ni `["jean-clement"]`.
     - Pour les saints à prénom composé avec trait d'union (ex. `"jean-baptiste"`), accepte à la fois le token `"jean-baptiste"` et la séquence consécutive `["jean", "baptiste"]`.
 
-### 5.3. Personnalisation des Skins & Rendu Vectoriel/Canvas du Widget (`v1.3.0`)
+### 5.3. Personnalisation des Skins & Rendu Vectoriel/Canvas du Widget (`v1.4.0`)
 - **Objectif** : Remplacer `res/drawable/widget_background.png` (10,7 Mo, déformé par `ContentScale.Crop` et victime de banding `RGB_565`) par un moteur `Canvas` procédural net (`WidgetBackgroundRenderer`) et offrir un personnalisateur complet dans `MainScreen`.
 - **Modèle de données (`WidgetSkinConfig`)** :
     - `preset: WidgetPresetSkin` (`ROYAL_ILLUMINATION`, `ABBEY_PARCHMENT`, `IMPERIAL_CRIMSON`, `CELTIC_EMERALD`, `MINIMAL_MODERN`, `FROSTED_GLASS`, `CUSTOM`)
