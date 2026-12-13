@@ -6,10 +6,10 @@
 
 ## ✨ Fonctionnalités principales
 
-- **Widget d'écran d'accueil (Jetpack Glance)** :
-    - Affiche le saint du jour avec une typographie médiévale dorée (`medieval_font.otf`) sur un fond enluminé.
-    - Texte adaptatif selon les dimensions du widget (`SizeMode.Exact`).
-    - **Rafraîchissement automatique garanti à minuit** via `PreferencesGlanceStateDefinition` (`updateAppWidgetState`), `AlarmManager` (`goAsync()`), écoute des changements système de date/heure et cycle `updatePeriodMillis`.
+- **Widget d'écran d'accueil personnalisable (Jetpack Glance + Canvas vectoriel)** :
+    - Rendu procédural vectoriel net (dégradé, semis de fleurs de lys, cadre double filet à coins ornés) adapté à tous les ratios (`2×1`, `3×1`, `4×1`, `4×2`) sans déformation ni alourdir l'APK.
+    - **6 thèmes prédéfinis** (*Enluminure Royale*, *Parchemin d'Abbaye*, *Pourpre Impérial*, *Émeraude & Or*, *Minimaliste Moderne*, *Verre Givré*), **5 polices**, **couleurs libres** (fond, titre, prénom, bordure du texte, cadre & ornements), **opacité du fond** et **ornements** configurables avec aperçu en direct.
+    - **Rafraîchissement automatique garanti à minuit** et synchronisation instantanée des changements de skin via `PreferencesGlanceStateDefinition` (`updateAppWidgetState`), `AlarmManager` (`goAsync()`), écoute des changements système de date/heure et cycle `updatePeriodMillis`.
 - **Notifications quotidiennes intelligentes** :
     - Heure de rappel personnalisable à la minute près.
     - **Détection exacte dans les contacts** : option permettant de ne recevoir une notification que si le prénom exact du saint du jour figure dans vos contacts (insensible aux accents et à la casse, sans faux positifs de sous-chaînes comme *Clément* / *Clémentine*).

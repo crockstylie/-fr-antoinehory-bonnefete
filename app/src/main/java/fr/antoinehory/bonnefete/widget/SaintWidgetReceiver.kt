@@ -8,6 +8,7 @@ import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.GlanceAppWidgetReceiver
 import dagger.hilt.android.AndroidEntryPoint
 import fr.antoinehory.bonnefete.data.repository.SaintRepository
+import fr.antoinehory.bonnefete.data.repository.UserPreferencesRepository
 import fr.antoinehory.bonnefete.domain.WorkScheduler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -22,6 +23,9 @@ class SaintWidgetReceiver : GlanceAppWidgetReceiver() {
 
     @Inject
     lateinit var saintRepository: SaintRepository
+
+    @Inject
+    lateinit var preferencesRepository: UserPreferencesRepository
 
     @Inject
     lateinit var workScheduler: WorkScheduler
@@ -62,7 +66,7 @@ class SaintWidgetReceiver : GlanceAppWidgetReceiver() {
         CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
             try {
                 Log.d("SaintWidgetReceiver", "Refreshing widget from $source")
-                SaintWidget.pushWidgetUpdate(appContext, saintRepository)
+                SaintWidget.pushWidgetUpdate(appContext, saintRepository, preferencesRepository)
                 workScheduler.scheduleMidnightRefresh()
             } catch (e: Exception) {
                 Log.e("SaintWidgetReceiver", "Failed to refresh widget from $source", e)

@@ -98,9 +98,10 @@ fr.antoinehory.bonnefete/
 | `docs/CODING_STANDARDS.md` | Standards de code Kotlin/Compose/Glance et bonnes pratiques Room/Alarms/Contacts | Actif |
 | `docs/ROADMAP.md` | Suivi d'avancement par phases | Actif |
 | `docs/DECISIONS.md` | Journal des décisions d'architecture (ADR-001 à ADR-008) | Actif |
-| `PLAY_STORE.md` | Fiche Google Play Store complète et notes de version | Actif |
+| `PLAY_STORE.md` | Fiche Google Play Store complète et notes de version (`1.3.0`) | Actif |
+| `docs/RELEASE_NOTE_PLAY_CONSOLE.md` | Notes de version multi-langues prêtes à coller dans la Google Play Console (`fr-FR`, `en-US`, `en-GB`) | Actif |
 | `README.md` | Présentation du projet, fonctionnalités et commandes Gradle | Actif |
-| `CHANGELOG.md` | Historique détaillé des versions (`1.0.0`, `1.1.0`, `1.2.0`) | Actif |
+| `CHANGELOG.md` | Historique détaillé des versions (`1.0.0`, `1.1.0`, `1.2.0`, `1.3.0`) | Actif |
 | `POLITIQUE_DE_CONFIDENTIALITE.md` | Politique de confidentialité (traitement 100 % local des contacts) | Actif |
 | `gradle/libs.versions.toml` | Catalogue des dépendances (AGP 9.2.0, Kotlin 2.2.10, Hilt 2.59.2, Room 2.8.4, Glance 1.1.1, Work 2.11.2) | Actif |
 | `app/build.gradle.kts` | Configuration du module `:app` (`compileSdk = 37`, `targetSdk = 37`, `minSdk = 26`, `versionCode = 4`, `versionName = "1.3.0"`) | Actif |
@@ -133,10 +134,10 @@ fr.antoinehory.bonnefete/
 | `app/src/test/java/fr/antoinehory/bonnefete/domain/ContactServiceTest.kt` | Tests unitaires JVM de correspondance exacte des prénoms (dont cas `Clément` vs `Clémentine`) | Actif |
 | `app/src/test/java/fr/antoinehory/bonnefete/ui/MainViewModelTest.kt` | Tests unitaires JVM de `MainViewModel` | Actif |
 | `app/src/test/java/fr/antoinehory/bonnefete/data/repository/SaintRepositoryTest.kt` | Tests unitaires JVM du peuplement initial de `SaintRepository` | Actif |
-| `app/src/main/java/fr/antoinehory/bonnefete/model/WidgetSkinConfig.kt` | Modèle des skins du widget (`WidgetPresetSkin`, `WidgetFontStyle`, `WidgetSkinConfig`) | Planifié (Phase 4) |
-| `app/src/main/java/fr/antoinehory/bonnefete/widget/WidgetBackgroundRenderer.kt` | Rendu `Canvas` procédural du fond (dégradé, vignettage, fleurs de lys vectorielles, cadre double filet) partagé widget + aperçu Compose | Planifié (Phase 4) |
-| `app/src/main/java/fr/antoinehory/bonnefete/ui/components/WidgetCustomizationSection.kt` | Section UI de personnalisation du widget (aperçu en direct, 6 presets, 5 polices, couleurs/opacité, ornements) dans `MainScreen` | Planifié (Phase 4) |
-| `app/src/test/java/fr/antoinehory/bonnefete/model/WidgetSkinConfigTest.kt` | Tests unitaires JVM des presets et de la bascule en mode `CUSTOM` | Planifié (Phase 4) |
+| `app/src/main/java/fr/antoinehory/bonnefete/model/WidgetSkinConfig.kt` | Modèle des skins du widget (`WidgetPresetSkin`, `WidgetFontStyle`, `WidgetSkinConfig`) | Actif |
+| `app/src/main/java/fr/antoinehory/bonnefete/widget/WidgetBackgroundRenderer.kt` | Rendu `Canvas` procédural du fond (dégradé, vignettage, fleurs de lys vectorielles, cadre double filet) et texte ajusté partagé widget + aperçu Compose | Actif |
+| `app/src/main/java/fr/antoinehory/bonnefete/ui/components/WidgetCustomizationSection.kt` | Section UI de personnalisation du widget (aperçu en direct, 6 presets, 5 polices, couleurs/opacité, ornements) dans `MainScreen` | Actif |
+| `app/src/test/java/fr/antoinehory/bonnefete/model/WidgetSkinConfigTest.kt` | Tests unitaires JVM des presets et de la bascule en mode `CUSTOM` | Actif |
 
 ---
 
@@ -160,14 +161,14 @@ fr.antoinehory.bonnefete/
     - Comparaison par **égalité stricte de token** : `"clement"` matche `["clement", "dupont"]`, mais ne matche **jamais** `["clementine", "dupont"]` ni `["jean-clement"]`.
     - Pour les saints à prénom composé avec trait d'union (ex. `"jean-baptiste"`), accepte à la fois le token `"jean-baptiste"` et la séquence consécutive `["jean", "baptiste"]`.
 
-### 5.3. Personnalisation des Skins & Rendu Vectoriel/Canvas du Widget *(Planifié — Phase 4)*
+### 5.3. Personnalisation des Skins & Rendu Vectoriel/Canvas du Widget (`v1.3.0`)
 - **Objectif** : Remplacer `res/drawable/widget_background.png` (10,7 Mo, déformé par `ContentScale.Crop` et victime de banding `RGB_565`) par un moteur `Canvas` procédural net (`WidgetBackgroundRenderer`) et offrir un personnalisateur complet dans `MainScreen`.
 - **Modèle de données (`WidgetSkinConfig`)** :
     - `preset: WidgetPresetSkin` (`ROYAL_ILLUMINATION`, `ABBEY_PARCHMENT`, `IMPERIAL_CRIMSON`, `CELTIC_EMERALD`, `MINIMAL_MODERN`, `FROSTED_GLASS`, `CUSTOM`)
     - `fontStyle: WidgetFontStyle` (`MEDIEVAL`, `SERIF`, `SANS_SERIF`, `CURSIVE`, `MONOSPACE`)
     - `backgroundColorArgb: Long` (couche principale) / `backgroundSecondaryColorArgb: Long` (optionnel pour dégradé)
     - `backgroundAlpha: Float` (`0.0f..1.0f`, défaut `1.0f`, ~`0.65f` pour *Verre Givré*)
-    - `titleColorArgb: Long`, `nameColorArgb: Long`, `ornamentColorArgb: Long`
+    - `titleColorArgb: Long`, `nameColorArgb: Long`, `textOutlineColorArgb: Long`, `ornamentColorArgb: Long`
     - `showFleurDeLis: Boolean`, `showBorder: Boolean`, `showTextOutline: Boolean`
 - **6 Skins prédéterminés de référence** :
     | Preset | Fond (Hex / Alpha) | Titre & Prénom | Police | Lys | Bordure |

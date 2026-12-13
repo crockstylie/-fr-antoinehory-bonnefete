@@ -48,28 +48,28 @@ Légende : `[x]` Terminé | `[/]` En cours | `[ ]` À faire
 
 ---
 
-## Phase 4 : Personnalisation des Skins du Widget & Rendu Vectoriel/Canvas (Planifié)
+## Phase 4 : Personnalisation des Skins du Widget & Rendu Vectoriel/Canvas (`v1.3.0`)
 > **Objectif** : Corriger définitivement le rendu cassé/déformé du fond bleu actuel (`widget_background.png`, 10,7 Mo) via un rendu procédural `Canvas` net et adaptatif à tous les ratios, et permettre à l'utilisateur de personnaliser l'apparence du widget depuis les Paramètres.
 
-- [ ] **Modèle de configuration & Persistance (`DataStore`)** :
-    - [ ] Créer `WidgetSkinConfig` (`model/WidgetSkinConfig.kt`) avec `WidgetPresetSkin` (6 presets + `CUSTOM`) et `WidgetFontStyle` (Médiévale + 4 familles système Android)
-    - [ ] Étendre `UserPreferencesRepository` pour persister `presetId`, `fontStyle`, `backgroundColorArgb`, `backgroundAlpha`, `titleColorArgb`, `nameColorArgb`, `showFleurDeLis`, `showBorder`, `showTextOutline`
-- [ ] **Moteur de rendu vectoriel/Canvas du Widget (`widget/WidgetBackgroundRenderer.kt` & `SaintWidget.kt`)** :
-    - [ ] Remplacer le PNG `R.drawable.widget_background` (10,7 Mo) par un fond généré dynamiquement sur `Canvas` aux dimensions exactes du widget (dégradé subtil + vignettage léger + semis géométrique net de fleurs de lys vectorielles + cadre double filet à coins ornés)
-    - [ ] Respecter strictement le plafond mémoire Bitmap Android 17 (`calculateWidgetMemoryCapBytes(context)`), gérer `ARGB_8888` pour le mode translucide (Verre Givré) et `RGB_565` lorsque opaque
-    - [ ] Supporter les 5 polices (`MEDIEVAL`, `SERIF`, `SANS_SERIF`, `CURSIVE`, `MONOSPACE`) et les couleurs personnalisées dans `createFittedTextBitmap`
-    - [ ] Nettoyer `res/drawable/widget_background.png` une fois le rendu Canvas validé (gain d'environ 10 Mo sur l'APK/AAB)
-- [ ] **Synchronisation instantanée Glance (`SaintWidget.pushWidgetUpdate`)** :
-    - [ ] Injecter l'état / la révision du skin dans `PreferencesGlanceStateDefinition` (`updateAppWidgetState` + `widget.update`) pour que toute modification dans les Paramètres se reflète immédiatement sur l'écran d'accueil sans redimensionnement manuel
-    - [ ] Mettre à jour `SaintWidgetReceiver`, `WidgetRefreshReceiver`, `DailyUpdateWorker` et `BonneFeteApp` si la signature de `pushWidgetUpdate` évolue (injection de `UserPreferencesRepository` ou passage en paramètre optionnel / EntryPoint)
-- [ ] **Interface de personnalisation dans Paramètres (`MainScreen` & `ui/components/WidgetCustomizationSection.kt`)** :
-    - [ ] Rendre `MainScreen` scrollable (`verticalScroll`)
-    - [ ] Ajouter une carte d'aperçu en direct (*Live Preview*) du widget avec le saint du jour et le skin actif (réutilisant le même moteur de rendu `Canvas`)
-    - [ ] Ajouter le sélecteur horizontal des **6 skins prédéterminés** : *Enluminure Royale*, *Parchemin d'Abbaye*, *Pourpre Impérial*, *Émeraude & Or*, *Minimaliste Moderne*, *Verre Givré*
-    - [ ] Ajouter le sélecteur de **5 polices** (avec aperçu visuel dans la police correspondante)
-    - [ ] Ajouter les sélecteurs libres de **couleurs** (fond, titre « Bonne Fête ! », prénom du saint), le curseur d'**opacité du fond**, et les interrupteurs d'ornements (**Fleurs de lys**, **Cadre enluminé**, **Contour du texte**)
-    - [ ] Extraire toutes les nouvelles chaînes de caractères dans `res/values/strings.xml`
-- [ ] **Tests & Recettage** :
-    - [ ] Ajouter des tests unitaires JVM pour `WidgetSkinConfig` (presets, bascule en `CUSTOM`, valeurs par défaut) et mettre à jour `MainViewModelTest`
-    - [ ] Recetter le rendu sur différents ratios de widget (2×1, 3×1, 4×1, 4×2) : netteté des fleurs de lys, zéro déformation de la bordure, lisibilité des 6 skins (clair/sombre/translucide), mise à jour instantanée depuis les Paramètres et persistance au passage de minuit
-    - [ ] Mettre à jour `README.md`, `CHANGELOG.md` et `PLAY_STORE.md` une fois la fonctionnalité livrée
+- [x] **Modèle de configuration & Persistance (`DataStore`)** :
+    - [x] Créer `WidgetSkinConfig` (`model/WidgetSkinConfig.kt`) avec `WidgetPresetSkin` (6 presets + `CUSTOM`) et `WidgetFontStyle` (Médiévale + 4 familles système Android)
+    - [x] Étendre `UserPreferencesRepository` pour persister `presetId`, `fontStyle`, `backgroundColorArgb`, `backgroundAlpha`, `titleColorArgb`, `nameColorArgb`, `textOutlineColorArgb`, `ornamentColorArgb`, `showFleurDeLis`, `showBorder`, `showTextOutline`
+- [x] **Moteur de rendu vectoriel/Canvas du Widget (`widget/WidgetBackgroundRenderer.kt` & `SaintWidget.kt`)** :
+    - [x] Remplacer le PNG `R.drawable.widget_background` (10,7 Mo) par un fond généré dynamiquement sur `Canvas` aux dimensions exactes du widget (dégradé subtil + vignettage léger + semis géométrique net de fleurs de lys vectorielles + cadre double filet à coins ornés)
+    - [x] Respecter strictement le plafond mémoire Bitmap Android 17 (`calculateWidgetMemoryCapBytes(context)`), gérer `ARGB_8888` pour le mode translucide (Verre Givré) et `RGB_565` lorsque opaque
+    - [x] Supporter les 5 polices (`MEDIEVAL`, `SERIF`, `SANS_SERIF`, `CURSIVE`, `MONOSPACE`), les couleurs personnalisées et le contour contrasté (`textOutlineColorArgb`) dans `renderFittedTextBitmap`
+    - [x] Nettoyer `res/drawable/widget_background.png` une fois le rendu Canvas validé (gain d'environ 10 Mo sur l'APK/AAB)
+- [x] **Synchronisation instantanée Glance (`SaintWidget.pushWidgetUpdate`)** :
+    - [x] Injecter l'état / la signature du skin dans `PreferencesGlanceStateDefinition` (`updateAppWidgetState` + `widget.update`) pour que toute modification dans les Paramètres se reflète immédiatement sur l'écran d'accueil sans redimensionnement manuel
+    - [x] Mettre à jour `SaintWidgetReceiver`, `WidgetRefreshReceiver`, `DailyUpdateWorker`, `BonneFeteApp`, `BootReceiver` et `MainViewModel` (`preferencesRepository` passé explicitement)
+- [x] **Interface de personnalisation dans Paramètres (`MainScreen` & `ui/components/WidgetCustomizationSection.kt`)** :
+    - [x] Rendre `MainScreen` scrollable (`verticalScroll`)
+    - [x] Ajouter une carte d'aperçu en direct (*Live Preview*) du widget avec le saint du jour et le skin actif (réutilisant le même moteur de rendu `Canvas`)
+    - [x] Ajouter le sélecteur horizontal des **6 skins prédéterminés** : *Enluminure Royale*, *Parchemin d'Abbaye*, *Pourpre Impérial*, *Émeraude & Or*, *Minimaliste Moderne*, *Verre Givré*
+    - [x] Ajouter le sélecteur de **5 polices** (avec aperçu visuel dans la police correspondante)
+    - [x] Ajouter les sélecteurs libres de **couleurs** (fond, titre « Bonne Fête ! », prénom du saint, bordure du texte, cadre & ornements via palette + curseurs HSV + saisie hex `#RRGGBB`), le curseur d'**opacité du fond**, et les interrupteurs d'ornements (**Fleurs de lys**, **Cadre enluminé**, **Contour du texte**)
+    - [x] Extraire toutes les nouvelles chaînes de caractères dans `res/values/strings.xml`
+- [x] **Tests & Recettage** :
+    - [x] Ajouter des tests unitaires JVM pour `WidgetSkinConfig` (`WidgetSkinConfigTest`) et mettre à jour `MainViewModelTest` (`:app:testDebugUnitTest` & `:app:assembleDebug` validés)
+    - [x] Recetter le rendu sur appareil réel/émulateur (validation visuelle OK, correctif contraste bordure du titre « Bonne Fête ! » appliqué)
+    - [x] Mettre à jour `README.md`, `CHANGELOG.md`, `PLAY_STORE.md` et créer `docs/RELEASE_NOTE_PLAY_CONSOLE.md`

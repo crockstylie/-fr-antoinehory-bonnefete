@@ -5,6 +5,7 @@ import androidx.hilt.work.HiltWorkerFactory
 import androidx.work.Configuration
 import dagger.hilt.android.HiltAndroidApp
 import fr.antoinehory.bonnefete.data.repository.SaintRepository
+import fr.antoinehory.bonnefete.data.repository.UserPreferencesRepository
 import fr.antoinehory.bonnefete.domain.WorkScheduler
 import fr.antoinehory.bonnefete.widget.SaintWidget
 import kotlinx.coroutines.CoroutineScope
@@ -25,6 +26,9 @@ class BonneFeteApp : Application(), Configuration.Provider {
     @Inject
     lateinit var saintRepository: SaintRepository
 
+    @Inject
+    lateinit var preferencesRepository: UserPreferencesRepository
+
     private val appScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     override fun onCreate() {
@@ -32,7 +36,7 @@ class BonneFeteApp : Application(), Configuration.Provider {
         appScope.launch {
             runCatching {
                 workScheduler.scheduleMidnightRefresh()
-                SaintWidget.pushWidgetUpdate(applicationContext, saintRepository)
+                SaintWidget.pushWidgetUpdate(applicationContext, saintRepository, preferencesRepository)
             }
         }
     }

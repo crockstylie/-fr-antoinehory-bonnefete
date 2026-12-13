@@ -37,10 +37,11 @@ Ne ratez plus la fête de vos contacts ! Widget élégant et rappels précis.
 ```text
 Ne manquez plus jamais l'occasion de souhaiter une bonne fête à vos proches ! Bonne Fête ! est l'application française simple, élégante et 100 % respectueuse de votre vie privée pour suivre le calendrier des saints au quotidien.
 
-📜 UN WIDGET MÉDIÉVAL ÉLÉGANT SUR VOTRE ÉCRAN D'ACCUEIL
-• Affiche chaque jour le prénom célébré avec une typographie médiévale dorée sur un fond enluminé soigné.
-• S'adapte automatiquement à la taille que vous lui donnez sur votre écran d'accueil.
-• Se met à jour automatiquement chaque nuit à minuit sans aucune intervention de votre part.
+📜 UN WIDGET ENLUMINÉ 100 % PERSONNALISABLE
+• Affiche chaque jour le prénom célébré avec un rendu vectoriel net (fleurs de lys, cadre double filet à coins ornés) adapté à toutes les tailles d'écran sans déformation.
+• Choisissez parmi 6 thèmes prédéfinis : Enluminure Royale, Parchemin d'Abbaye, Pourpre Impérial, Émeraude & Or, Minimaliste Moderne et Verre Givré (translucide).
+• Personnalisez tout avec un aperçu en direct : 5 polices, couleurs libres (fond, titre, prénom, bordure du texte, cadre), opacité et ornements.
+• Se met à jour automatiquement chaque nuit à minuit et instantanément lorsque vous changez de style.
 
 🔔 DES NOTIFICATIONS INTELLIGENTES RELIÉES À VOS CONTACTS
 • Choisissez l'heure exacte à laquelle vous souhaitez recevoir votre rappel quotidien.
@@ -56,12 +57,12 @@ Ne manquez plus jamais l'occasion de souhaiter une bonne fête à vos proches ! 
 • Aucune publicité, aucun compte requis.
 ```
 
-### Notes de version (`1.2.0`) *(418 / 500 caractères)*
+### Notes de version (`1.3.0`) *(voir aussi `docs/RELEASE_NOTE_PLAY_CONSOLE.md`)*
 ```text
-✨ Mise à jour 1.2.0 :
-• Correction du rafraîchissement automatique du widget à minuit (notamment sur les smartphones Samsung Galaxy) : le prénom du jour s'actualise désormais tout seul sans avoir besoin de redimensionner le widget.
-• Détection des contacts plus précise : recherche par prénom exact (ex. « Clément » ne déclenche plus de notification pour « Clémentine »).
-• Compatibilité Android 17 (SDK 37).
+✨ Nouveautés 1.3.0 :
+• Nouveau rendu vectoriel net pour le widget : fleurs de lys précises, cadre adapté à toutes les tailles (sans déformation) et appli ~10 Mo plus légère !
+• Personnalisation complète dans les Paramètres : 6 thèmes (dont Parchemin d'Abbaye et Verre Givré), 5 polices, couleurs libres (fond, titre, prénom, bordure du texte, cadre), opacité et ornements, avec aperçu en direct.
+• Contraste corrigé pour un titre « Bonne Fête ! » parfaitement lisible.
 ```
 
 ---
@@ -82,10 +83,11 @@ French Name Day calendar widget & smart notifications for your contacts!
 ```text
 Never miss a chance to wish a Happy Name Day ("Bonne Fête") to your friends and family! Bonne Fête! is a clean, privacy-first Android app celebrating traditional French calendar saints every day.
 
-📜 ELEGANT ILLUMINATED HOME SCREEN WIDGET
-• Displays today's celebrated Saint name in a custom golden medieval typeface on an illuminated background.
-• Automatically scales to fit your chosen widget size on the home screen.
-• Automatically refreshes every night at midnight.
+📜 FULLY CUSTOMIZABLE ILLUMINATED HOME SCREEN WIDGET
+• Displays today's celebrated Saint name with crisp procedural vector rendering (fleur-de-lis pattern, double-line cornered border) fitted to every widget size without distortion.
+• Choose from 6 preset themes: Royal Illumination, Abbey Parchment, Imperial Crimson, Celtic Emerald, Minimal Modern, and translucent Frosted Glass.
+• Customize everything with a live preview: 5 fonts, free colors (background, title, name, text outline, frame), opacity, and ornaments.
+• Refreshes automatically every night at midnight and updates instantly when you edit your style.
 
 🔔 SMART CONTACT-AWARE NOTIFICATIONS
 • Pick the exact time you want to be reminded each day.
@@ -98,10 +100,10 @@ Never miss a chance to wish a Happy Name Day ("Bonne Fête") to your friends and
 • Contact matching runs strictly locally on your device. No personal data ever leaves your phone.
 ```
 
-### Release Notes (`1.2.0`) *(348 / 500 characters)*
+### Release Notes (`1.3.0`) *(see also `docs/RELEASE_NOTE_PLAY_CONSOLE.md`)*
 ```text
-✨ Version 1.2.0:
-• Fixed automatic midnight widget refresh (especially on Samsung Galaxy devices): the widget now updates to the new day's Saint automatically without resizing.
-• Improved contact matching accuracy: matches exact first names only (e.g., "Clément" no longer triggers a notification for "Clémentine").
-• Android 17 (SDK 37) support.
+✨ What's new in version 1.3.0:
+• New crisp vector widget rendering: sharp fleur-de-lis pattern, border fitted to every size (no more cropping or distortion), and a ~10 MB smaller app!
+• Full widget customization in Settings: 6 preset themes (including Abbey Parchment & Frosted Glass), 5 fonts, custom colors (background, title, name, text outline & frame), opacity slider, and ornaments with live preview.
+• Improved contrast for a crisp, highly legible "Bonne Fête!" title.
 ```

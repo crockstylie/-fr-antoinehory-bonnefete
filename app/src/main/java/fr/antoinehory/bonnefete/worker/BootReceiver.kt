@@ -40,7 +40,7 @@ class BootReceiver : BroadcastReceiver() {
             CoroutineScope(Dispatchers.IO).launch {
                 try {
                     workScheduler.rescheduleAll(preferencesRepository)
-                    SaintWidget.pushWidgetUpdate(appContext, saintRepository)
+                    SaintWidget.pushWidgetUpdate(appContext, saintRepository, preferencesRepository)
                 } catch (e: Exception) {
                     Log.e("BootReceiver", "Failed to reschedule or update widget on $action", e)
                 } finally {

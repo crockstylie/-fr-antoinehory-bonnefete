@@ -11,6 +11,8 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.*
@@ -31,6 +33,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import dagger.hilt.android.AndroidEntryPoint
 import fr.antoinehory.bonnefete.ui.MainViewModel
+import fr.antoinehory.bonnefete.ui.components.WidgetCustomizationSection
 import fr.antoinehory.bonnefete.ui.screens.HomeScreen
 import fr.antoinehory.bonnefete.ui.screens.InfoScreen
 import fr.antoinehory.bonnefete.ui.screens.SaintsListScreen
@@ -134,11 +137,15 @@ fun MainScreen(
             )
         }
     ) { innerPadding ->
+        val scrollState = rememberScrollState()
+        val saintDisplayName = (uiState.todaySaint?.name ?: "...").trim()
+
         Column(
             modifier = Modifier
                 .padding(innerPadding)
-                .padding(16.dp)
-                .fillMaxSize(),
+                .fillMaxSize()
+                .verticalScroll(scrollState)
+                .padding(horizontal = 16.dp, vertical = 12.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(
@@ -146,12 +153,31 @@ fun MainScreen(
                 style = MaterialTheme.typography.titleMedium
             )
             Text(
-                text = (uiState.todaySaint?.name ?: "...").trim(),
+                text = saintDisplayName,
                 style = MaterialTheme.typography.headlineLarge,
                 color = MaterialTheme.colorScheme.primary
             )
 
-            Spacer(modifier = Modifier.height(32.dp))
+            Spacer(modifier = Modifier.height(24.dp))
+
+            WidgetCustomizationSection(
+                saintName = uiState.todaySaint?.name ?: stringResource(R.string.unknown),
+                skinConfig = uiState.widgetSkinConfig,
+                onSelectPreset = viewModel::selectWidgetPreset,
+                onFontStyleChange = viewModel::updateWidgetFontStyle,
+                onBackgroundColorChange = viewModel::updateWidgetBackgroundColor,
+                onBackgroundAlphaChange = viewModel::updateWidgetBackgroundAlpha,
+                onTitleColorChange = viewModel::updateWidgetTitleColor,
+                onNameColorChange = viewModel::updateWidgetNameColor,
+                onTextOutlineColorChange = viewModel::updateWidgetTextOutlineColor,
+                onOrnamentColorChange = viewModel::updateWidgetOrnamentColor,
+                onShowFleurDeLisChange = viewModel::updateWidgetShowFleurDeLis,
+                onShowBorderChange = viewModel::updateWidgetShowBorder,
+                onShowTextOutlineChange = viewModel::updateWidgetShowTextOutline,
+                onResetSkin = viewModel::resetWidgetSkin
+            )
+
+            Spacer(modifier = Modifier.height(28.dp))
 
             Text(
                 text = stringResource(R.string.notification_settings),
@@ -218,6 +244,8 @@ fun MainScreen(
             ) {
                 Text(stringResource(R.string.test_notification_button))
             }
+
+            Spacer(modifier = Modifier.height(16.dp))
         }
     }
 }

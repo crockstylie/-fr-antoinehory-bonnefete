@@ -36,4 +36,45 @@
     <string name="notif_channel_desc">Notifications pour les fêtes du jour</string>
     <string name="notif_content_contacts">C\'est la fête de %1$s ! (%2$s)</string>
     <string name="notif_content_default">Aujourd\'hui on souhaite une bonne fête à %1$s</string>
+
+    <!-- Widget Customization -->
+    <string name="widget_settings_title">Apparence du widget</string>
+    <string name="widget_preview_label">Aperçu en direct</string>
+    <string name="widget_preview_content_desc">Aperçu du widget Bonne Fête pour %1$s</string>
+    <string name="widget_presets_label">Thèmes prédéfinis</string>
+    <string name="widget_preset_royal_illumination">Enluminure Royale</string>
+    <string name="widget_preset_abbey_parchment">Parchemin d\'Abbaye</string>
+    <string name="widget_preset_imperial_crimson">Pourpre Impérial</string>
+    <string name="widget_preset_celtic_emerald">Émeraude &amp; Or</string>
+    <string name="widget_preset_minimal_modern">Minimaliste Moderne</string>
+    <string name="widget_preset_frosted_glass">Verre Givré</string>
+    <string name="widget_preset_custom">Personnalisé</string>
+    <string name="widget_font_label">Police d\'écriture</string>
+    <string name="widget_font_medieval">Médiévale</string>
+    <string name="widget_font_serif">Classique (Serif)</string>
+    <string name="widget_font_sans_serif">Moderne (Sans)</string>
+    <string name="widget_font_cursive">Calligraphie</string>
+    <string name="widget_font_monospace">Machine</string>
+    <string name="widget_colors_label">Couleurs</string>
+    <string name="widget_color_background">Fond</string>
+    <string name="widget_color_title">Titre « Bonne Fête ! »</string>
+    <string name="widget_color_name">Prénom du saint</string>
+    <string name="widget_color_text_outline">Bordure du texte</string>
+    <string name="widget_color_ornament">Cadre &amp; ornements</string>
+    <string name="widget_color_picker_title">Choisir une couleur</string>
+    <string name="widget_color_custom_button">Palette libre</string>
+    <string name="widget_color_hex_label">Code hexadécimal (#RRGGBB)</string>
+    <string name="widget_color_apply">Appliquer</string>
+    <string name="widget_color_cancel">Annuler</string>
+    <string name="widget_color_hue_label">Teinte (%1$d°)</string>
+    <string name="widget_color_saturation_label">Saturation (%1$d %%)</string>
+    <string name="widget_color_brightness_label">Luminosité (%1$d %%)</string>
+    <string name="widget_opacity_label">Opacité du fond</string>
+    <string name="widget_opacity_value">%1$d %%</string>
+    <string name="widget_ornaments_label">Ornements &amp; Lisibilité</string>
+    <string name="widget_show_fleur_de_lis">Fleurs de lys</string>
+    <string name="widget_show_border">Cadre enluminé</string>
+    <string name="widget_show_text_outline">Contour &amp; ombre du texte</string>
+    <string name="widget_reset_button">Réinitialiser le thème par défaut</string>
+    <string name="widget_auto_sync_hint">Les modifications sont appliquées instantanément sur votre écran d\'accueil.</string>
 </resources>

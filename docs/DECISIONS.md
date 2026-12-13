@@ -67,7 +67,7 @@
 
 ## ADR-007 : Rendu Vectoriel/Canvas Procédural pour le Fond du Widget (`widget_background.png` remplacé)
 - **Date** : 2026-12-13
-- **Statut** : Accepté *(à implémenter en Phase 4)*
+- **Statut** : Implémenté (Phase 4)
 - **Contexte** : Le fond actuel `res/drawable/widget_background.png` (10,7 Mo) paraît cassé, déformé et masque les fleurs de lys sur le widget pour 4 raisons combinées :
     1. `ContentScale.Crop` rogne brutalement le haut/bas du cadre enluminé sur les ratios horizontaux (ex. 3×1 ou 4×1).
     2. Le sous-échantillonnage `inSampleSize` en `RGB_565` sans dithering écrase les nuances subtiles bleu sur bleu (color banding) et noie les fleurs de lys.
@@ -85,7 +85,7 @@
 
 ## ADR-008 : Personnalisation des Skins, Polices Système & Couleurs du Widget (Phase 4)
 - **Date** : 2026-12-13
-- **Statut** : Accepté *(à implémenter en Phase 4)*
+- **Statut** : Implémenté (Phase 4)
 - **Contexte** : L'utilisateur souhaite changer le skin du widget depuis les Paramètres, avec des thèmes prédéterminés, le choix de la police (système) et des couleurs libres.
 - **Décision** :
     1. **6 skins prédéterminés + mode `CUSTOM`** : *Enluminure Royale* (défaut), *Parchemin d'Abbaye*, *Pourpre Impérial*, *Émeraude & Or*, *Minimaliste Moderne*, *Verre Givré*. Sélectionner un preset pré-remplit les réglages ; modifier ensuite une couleur, une police, l'opacité ou un ornement bascule automatiquement l'identifiant actif en `CUSTOM`.
@@ -93,3 +93,4 @@
     3. **Stockage & Sync Glance** : Persister `WidgetSkinConfig` dans `UserPreferencesRepository` (DataStore `user_preferences`), et propager ses valeurs (ainsi que `KEY_REVISION`) dans `PreferencesGlanceStateDefinition` via `SaintWidget.pushWidgetUpdate()` à chaque modification afin d'assurer un rafraîchissement instantané du widget sur l'écran d'accueil.
 - **Conséquences** :
     - Personnalisation riche et immédiate avec aperçu en direct dans `MainScreen`, sans alourdir l'application ni casser les garde-fous Glance/SDK 37 (ADR-004 & ADR-005).
+    - **Correctif contraste (`1.3.0`)** : ajout de `textOutlineColorArgb` (défaut `0xFF000000` sur thèmes sombres, seuil de contraste `0.25` dans `suggestContrastOutlineColor`) et découplage de `ornamentColorArgb` vis-à-vis de `titleColorArgb`, car l'or vieilli (`#D4AF37`, luminance `0.4493`) passait sous le seuil `0.45`.

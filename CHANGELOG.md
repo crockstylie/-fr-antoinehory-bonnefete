@@ -4,6 +4,30 @@ Toutes les modifications notables apportées à ce projet sont documentées dans
 
 ---
 
+## [1.3.0] - 2026-12-13
+
+### ✨ Ajouté
+- **Personnalisation complète du widget** depuis l'écran **Paramètres** (`MainScreen` désormais scrollable avec `WidgetCustomizationSection`) :
+    - **Aperçu en direct (*Live Preview*)** réutilisant le même moteur de rendu `Canvas` que le widget réel.
+    - **6 thèmes prédéfinis** : *Enluminure Royale* (défaut), *Parchemin d'Abbaye*, *Pourpre Impérial*, *Émeraude & Or*, *Minimaliste Moderne*, *Verre Givré* (+ bascule automatique en *Personnalisé*).
+    - **5 polices d'écriture** : *Médiévale*, *Classique (Serif)*, *Moderne (Sans)*, *Calligraphie*, *Machine*.
+    - **Couleurs libres** (palette rapide, curseurs HSV et code `#RRGGBB`) pour le **fond**, le **titre « Bonne Fête ! »**, le **prénom du saint**, la **bordure du texte** et le **cadre & ornements**.
+    - **Curseur d'opacité** du fond (mode translucide *Verre Givré* géré en `ARGB_8888`) et interrupteurs d'ornements (**Fleurs de lys**, **Cadre enluminé**, **Contour & ombre du texte**).
+    - **Bouton de réinitialisation** et synchronisation instantanée sur l'écran d'accueil via `PreferencesGlanceStateDefinition`.
+- **Tests unitaires JVM** : Ajout de `WidgetSkinConfigTest` et extension de `MainViewModelTest`.
+
+### ⚡ Amélioré
+- **Rendu vectoriel/Canvas procédural du widget (`WidgetBackgroundRenderer`)** : Remplacement complet de l'image raster `res/drawable/widget_background.png` (10,7 Mo).
+    - Zéro déformation ni rognage quel que soit le ratio du widget (`2×1`, `3×1`, `4×1`, `4×2`).
+    - Fleurs de lys vectorielles nettes et cadre double filet à coins ornés adaptés aux dimensions exactes.
+    - **Allègement d'environ 10 Mo** sur la taille de l'APK/AAB tout en respectant le plafond mémoire Bitmap Android 17 (API 37).
+- **Accessibilité (TalkBack)** : Libellés sémantiques fusionnés sur les switchs, sélecteurs de thèmes/polices et lignes de couleur.
+
+### 🐛 Corrigé
+- **Contraste de la bordure du titre « Bonne Fête ! »** : Correction du seuil de luminance qui appliquait un contour crème clair au lieu de noir profond autour de l'or vieilli (`#D4AF37`, luminance `0.4493`), et découplage de la couleur du titre par rapport à la couleur du cadre.
+
+---
+
 ## [1.2.0] - 2026-11-10
 
 ### ✨ Ajouté

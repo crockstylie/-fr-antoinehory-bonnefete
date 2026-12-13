@@ -76,7 +76,7 @@ class DailyUpdateWorker @AssistedInject constructor(
 
             // 6. Push state & Update Widget
             Log.d(TAG, "Updating widget via pushWidgetUpdate")
-            SaintWidget.pushWidgetUpdate(applicationContext, saintRepository)
+            SaintWidget.pushWidgetUpdate(applicationContext, saintRepository, preferencesRepository)
 
             // 7. Schedule next day
             val time = preferencesRepository.notificationTime.first()
