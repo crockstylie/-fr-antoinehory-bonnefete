@@ -37,6 +37,11 @@
     - Toujours décoder et sous-échantillonner (`Bitmap.Config.RGB_565`) l'image de fond `R.drawable.widget_background` **une seule fois dans `provideGlance` avant `provideContent`** afin que `RemoteViews` déduplique le `Bitmap` et respecte strictement le plafond mémoire d'Android 17 (`6 * width * height` octets).
 - **Fallback d'erreur sans Bitmap** :
     - Toujours implémenter `onCompositionError` dans `SaintWidget` avec un `RemoteViews` léger de repli (`R.layout.glance_default_layout`).
+- **Rendu procédural `Canvas` & skins *(Phase 4 — ADR-007 / ADR-008)*** :
+    - Préférer le dessin vectoriel/Canvas (`WidgetBackgroundRenderer`) aux gros bitmaps raster (`widget_background.png`) afin de garantir zéro rognage/déformation sur tous les ratios et éviter le color banding des motifs fins (fleurs de lys).
+    - N'utiliser `Bitmap.Config.ARGB_8888` que lorsqu'une transparence est requise (`backgroundAlpha < 1f`, ex. *Verre Givré*) ; conserver `Bitmap.Config.RGB_565` lorsque le fond est opaque.
+    - Toujours dimensionner les bitmaps générés dans la limite `calculateWidgetMemoryCapBytes(context) / distinctImageCount`.
+    - Réutiliser la même fonction de rendu `WidgetBackgroundRenderer` entre `SaintWidget` et l'aperçu en direct de `MainScreen`.
 
 ---
 

@@ -60,7 +60,7 @@ Avant d'implémenter l'un des sujets ci-dessous, **lis le fichier `SKILL.md` cor
     - Splash Screen Android 12+ (`androidx.core:core-splashscreen`).
 - **Widget d'écran d'accueil** : Jetpack Glance (`androidx.glance:glance-appwidget:1.1.1` & `glance-material3`) avec `PreferencesGlanceStateDefinition` (`updateAppWidgetState`) et sous-échantillonnage Bitmap conforme aux limites mémoire Android 17 (API 37).
 - **Persistance Locale (Calendrier des Saints)** : AndroidX Room (`2.8.4`) — pré-remplie au premier lancement depuis `assets/saints.json` via `kotlinx-serialization-json`.
-- **Préférences Utilisateur** : AndroidX DataStore Preferences (`1.2.1`) — heure/minute de notification et filtre « Uniquement si dans les contacts ».
+- **Préférences Utilisateur** : AndroidX DataStore Preferences (`1.2.1`) — heure/minute de notification, filtre « Uniquement si dans les contacts » *(et configuration de skin du widget planifiée en Phase 4)*.
 - **Planification & Tâches de fond** : `AlarmManager` (`setExactAndAllowWhileIdle` avec repli `setAndAllowWhileIdle`) + `WorkManager` (`DailyUpdateWorker`) + `BroadcastReceiver` (`WidgetRefreshReceiver`, `SaintWidgetReceiver`, `BootReceiver`).
 
 ---
@@ -74,9 +74,9 @@ Avant d'implémenter l'un des sujets ci-dessous, **lis le fichier `SKILL.md` cor
     - Toujours comparer par **token de mot entier** après normalisation NFD (sans accents, en minuscules), en gérant proprement les prénoms composés (`Jean-Baptiste`) et les épithètes historiques (`François d'Assise` ➔ `François`).
 2. **Mise à jour garantie du Widget à minuit sans redimensionnement (`SaintWidget`)** :
     - Un simple `SaintWidget().updateAll(context)` sans mutation d'état Glance peut être ignoré par la session Glance active.
-    - Toujours passer par `SaintWidget.pushWidgetUpdate(context, saintRepository)` qui mute `PreferencesGlanceStateDefinition` (`KEY_DATE_KEY`, `KEY_SAINT_NAME`, `KEY_REVISION`) via `updateAppWidgetState(context, glanceId)` avant d'appeler `widget.update(context, glanceId)`.
+    - Toujours passer par `SaintWidget.pushWidgetUpdate(context, saintRepository)` qui mute `PreferencesGlanceStateDefinition` (`KEY_DATE_KEY`, `KEY_SAINT_NAME`, `KEY_REVISION`, et en Phase 4 l'état du skin) via `updateAppWidgetState(context, glanceId)` avant d'appeler `widget.update(context, glanceId)`.
     - Toujours utiliser `goAsync()` dans `WidgetRefreshReceiver`, `SaintWidgetReceiver` et `BootReceiver`, et reprogrammer systématiquement l'alarme du lendemain (`workScheduler.scheduleMidnightRefresh()`) après chaque exécution à minuit.
 3. **Respect du plafond mémoire Bitmap des Widgets (Android 17 / SDK 37)** :
-    - Décoder et sous-échantillonner (`RGB_565`) l'image de fond `R.drawable.widget_background` **une seule fois dans `provideGlance` avant `provideContent`**, et fournir un `onCompositionError` de repli sans bitmap.
+    - Décoder et sous-échantillonner (`RGB_565`) l'image de fond `R.drawable.widget_background` **une seule fois dans `provideGlance` avant `provideContent`**, et fournir un `onCompositionError` de repli sans bitmap *(en Phase 4, migration vers rendu vectoriel/Canvas procédural conforme au plafond `calculateWidgetMemoryCapBytes(context)` — voir `ADR-007`)*.
 4. **Confidentialité 100 % locale** :
     - La lecture du répertoire (`READ_CONTACTS`) s'effectue exclusivement en mémoire locale pour filtrer la notification quotidienne. Aucune donnée de contact ne doit jamais être persistée ni transmise.

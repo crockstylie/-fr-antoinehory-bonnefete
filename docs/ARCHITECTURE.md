@@ -97,13 +97,13 @@ fr.antoinehory.bonnefete/
 | `docs/ARCHITECTURE.md` | Use Cases, architecture MVVM/Hilt/Glance, spécifications techniques et cartographie | Actif |
 | `docs/CODING_STANDARDS.md` | Standards de code Kotlin/Compose/Glance et bonnes pratiques Room/Alarms/Contacts | Actif |
 | `docs/ROADMAP.md` | Suivi d'avancement par phases | Actif |
-| `docs/DECISIONS.md` | Journal des décisions d'architecture (ADR-001 à ADR-006) | Actif |
+| `docs/DECISIONS.md` | Journal des décisions d'architecture (ADR-001 à ADR-008) | Actif |
 | `PLAY_STORE.md` | Fiche Google Play Store complète et notes de version | Actif |
 | `README.md` | Présentation du projet, fonctionnalités et commandes Gradle | Actif |
 | `CHANGELOG.md` | Historique détaillé des versions (`1.0.0`, `1.1.0`, `1.2.0`) | Actif |
 | `POLITIQUE_DE_CONFIDENTIALITE.md` | Politique de confidentialité (traitement 100 % local des contacts) | Actif |
 | `gradle/libs.versions.toml` | Catalogue des dépendances (AGP 9.2.0, Kotlin 2.2.10, Hilt 2.59.2, Room 2.8.4, Glance 1.1.1, Work 2.11.2) | Actif |
-| `app/build.gradle.kts` | Configuration du module `:app` (`compileSdk = 37`, `targetSdk = 37`, `minSdk = 26`, `versionCode = 3`, `versionName = "1.2.0"`) | Actif |
+| `app/build.gradle.kts` | Configuration du module `:app` (`compileSdk = 37`, `targetSdk = 37`, `minSdk = 26`, `versionCode = 4`, `versionName = "1.3.0"`) | Actif |
 | `app/proguard-rules.pro` | Règles R8/ProGuard (conservation du constructeur sans argument des `ActionCallback` Glance) | Actif |
 | `app/src/main/AndroidManifest.xml` | Permissions (`READ_CONTACTS`, `POST_NOTIFICATIONS`, `USE_EXACT_ALARM`, `RECEIVE_BOOT_COMPLETED`), Activity, Receivers et Provider | Actif |
 | `app/src/main/assets/saints.json` | Calendrier complet des saints par mois (`january` à `december`) | Actif |
@@ -133,6 +133,10 @@ fr.antoinehory.bonnefete/
 | `app/src/test/java/fr/antoinehory/bonnefete/domain/ContactServiceTest.kt` | Tests unitaires JVM de correspondance exacte des prénoms (dont cas `Clément` vs `Clémentine`) | Actif |
 | `app/src/test/java/fr/antoinehory/bonnefete/ui/MainViewModelTest.kt` | Tests unitaires JVM de `MainViewModel` | Actif |
 | `app/src/test/java/fr/antoinehory/bonnefete/data/repository/SaintRepositoryTest.kt` | Tests unitaires JVM du peuplement initial de `SaintRepository` | Actif |
+| `app/src/main/java/fr/antoinehory/bonnefete/model/WidgetSkinConfig.kt` | Modèle des skins du widget (`WidgetPresetSkin`, `WidgetFontStyle`, `WidgetSkinConfig`) | Planifié (Phase 4) |
+| `app/src/main/java/fr/antoinehory/bonnefete/widget/WidgetBackgroundRenderer.kt` | Rendu `Canvas` procédural du fond (dégradé, vignettage, fleurs de lys vectorielles, cadre double filet) partagé widget + aperçu Compose | Planifié (Phase 4) |
+| `app/src/main/java/fr/antoinehory/bonnefete/ui/components/WidgetCustomizationSection.kt` | Section UI de personnalisation du widget (aperçu en direct, 6 presets, 5 polices, couleurs/opacité, ornements) dans `MainScreen` | Planifié (Phase 4) |
+| `app/src/test/java/fr/antoinehory/bonnefete/model/WidgetSkinConfigTest.kt` | Tests unitaires JVM des presets et de la bascule en mode `CUSTOM` | Planifié (Phase 4) |
 
 ---
 
@@ -155,3 +159,30 @@ fr.antoinehory.bonnefete/
     - Extraction des mots entiers via l'expression régulière `[a-z0-9]+(?:-[a-z0-9]+)*`.
     - Comparaison par **égalité stricte de token** : `"clement"` matche `["clement", "dupont"]`, mais ne matche **jamais** `["clementine", "dupont"]` ni `["jean-clement"]`.
     - Pour les saints à prénom composé avec trait d'union (ex. `"jean-baptiste"`), accepte à la fois le token `"jean-baptiste"` et la séquence consécutive `["jean", "baptiste"]`.
+
+### 5.3. Personnalisation des Skins & Rendu Vectoriel/Canvas du Widget *(Planifié — Phase 4)*
+- **Objectif** : Remplacer `res/drawable/widget_background.png` (10,7 Mo, déformé par `ContentScale.Crop` et victime de banding `RGB_565`) par un moteur `Canvas` procédural net (`WidgetBackgroundRenderer`) et offrir un personnalisateur complet dans `MainScreen`.
+- **Modèle de données (`WidgetSkinConfig`)** :
+    - `preset: WidgetPresetSkin` (`ROYAL_ILLUMINATION`, `ABBEY_PARCHMENT`, `IMPERIAL_CRIMSON`, `CELTIC_EMERALD`, `MINIMAL_MODERN`, `FROSTED_GLASS`, `CUSTOM`)
+    - `fontStyle: WidgetFontStyle` (`MEDIEVAL`, `SERIF`, `SANS_SERIF`, `CURSIVE`, `MONOSPACE`)
+    - `backgroundColorArgb: Long` (couche principale) / `backgroundSecondaryColorArgb: Long` (optionnel pour dégradé)
+    - `backgroundAlpha: Float` (`0.0f..1.0f`, défaut `1.0f`, ~`0.65f` pour *Verre Givré*)
+    - `titleColorArgb: Long`, `nameColorArgb: Long`, `ornamentColorArgb: Long`
+    - `showFleurDeLis: Boolean`, `showBorder: Boolean`, `showTextOutline: Boolean`
+- **6 Skins prédéterminés de référence** :
+    | Preset | Fond (Hex / Alpha) | Titre & Prénom | Police | Lys | Bordure |
+    | :--- | :--- | :--- | :--- | :---: | :---: |
+    | **Enluminure Royale** *(défaut)* | `#162C4C` (100 %) | `#D4AF37` / `#FFF4C2` | Médiévale | Oui | Oui |
+    | **Parchemin d'Abbaye** | `#F4EAD5` (100 %) | `#9B111E` / `#2C1E12` | Médiévale | Oui | Oui |
+    | **Pourpre Impérial** | `#4A0E17` → `#2B070D` (100 %) | `#D4AF37` / `#FBE7A1` | Médiévale | Oui | Oui |
+    | **Émeraude & Or** | `#0F2E22` (100 %) | `#D4AF37` / `#F5E6C4` | Médiévale | Oui | Oui |
+    | **Minimaliste Moderne** | `#1E2430` (100 %) | `#A9B7D0` / `#FFFFFF` | Sans-Serif | Non | Non |
+    | **Verre Givré** | `#111827` (65 %) | `#E5E7EB` / `#FFFFFF` | Sans-Serif | Non | Subtile |
+- **Synchronisation Glance & Mémoire (SDK 37)** :
+    - `UserPreferencesRepository` persiste la configuration dans `user_preferences`.
+    - `SaintWidget.pushWidgetUpdate(...)` lit le `WidgetSkinConfig` courant et écrit ses champs (ou sa sérialisation + incrément de `KEY_REVISION`) dans `PreferencesGlanceStateDefinition` via `updateAppWidgetState`, puis appelle `widget.update(context, glanceId)`.
+    - Le fond `Canvas` est généré une seule fois par composition/taille dans le respect de `calculateWidgetMemoryCapBytes(context)` (`RGB_565` si opaque, `ARGB_8888` si `backgroundAlpha < 1f`).
+    - Le texte est rendu via `createFittedTextBitmap` en résolvant `Typeface` depuis `WidgetFontStyle` (`R.font.medieval_font`, `Typeface.SERIF`, `Typeface.SANS_SERIF`, `Typeface.create("cursive", ...)`, `Typeface.MONOSPACE`), avec contour/ombre conditionnels (`showTextOutline`).
+- **UX dans `MainScreen`** :
+    - Aperçu en direct (*Live Preview*) en tête de la section widget réutilisant exactement le rendu `Canvas` + texte.
+    - Carrousel horizontal de presets, sélecteur des 5 polices avec aperçu typographique, palettes rapides + sélecteur libre (fond / titre / prénom) + slider d'opacité + interrupteurs *Fleurs de lys*, *Cadre enluminé* et *Contour du texte*.

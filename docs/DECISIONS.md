@@ -64,3 +64,32 @@
     3. Exiger une égalité stricte de séquence de tokens (`containsTokenSequence`), avec prise en charge de la variante séparée par un espace uniquement pour les prénoms composés avec trait d'union (ex. `"Jean-Baptiste"` matche `"Jean-Baptiste"` et `"Jean Baptiste"`, mais `"Clément"` ne matche que le mot entier `"clement"`).
 - **Conséquences** :
     - Élimination totale des faux positifs de sous-chaînes (`"Clément"` ne déclenche plus jamais de notification pour `"Clémentine"`), tout en conservant l'insensibilité aux accents et à la casse.
+
+## ADR-007 : Rendu Vectoriel/Canvas Procédural pour le Fond du Widget (`widget_background.png` remplacé)
+- **Date** : 2026-12-13
+- **Statut** : Accepté *(à implémenter en Phase 4)*
+- **Contexte** : Le fond actuel `res/drawable/widget_background.png` (10,7 Mo) paraît cassé, déformé et masque les fleurs de lys sur le widget pour 4 raisons combinées :
+    1. `ContentScale.Crop` rogne brutalement le haut/bas du cadre enluminé sur les ratios horizontaux (ex. 3×1 ou 4×1).
+    2. Le sous-échantillonnage `inSampleSize` en `RGB_565` sans dithering écrase les nuances subtiles bleu sur bleu (color banding) et noie les fleurs de lys.
+    3. Absence d'adaptation dynamique du cadre et du semis selon `LocalSize.current`.
+    4. Le texte très grand avec contour sombre épais recouvre la zone centrale.
+- **Décision** :
+    - Générer le fond du widget **de façon procédurale sur `Canvas` Android** aux dimensions exactes du widget (`LocalSize.current`) dans un composant dédié (`WidgetBackgroundRenderer`), réutilisable aussi bien dans `SaintWidget` que dans l'aperçu en direct des Paramètres :
+        - Dégradé radial/vertical subtil + léger vignettage.
+        - Semis géométrique net de vraies fleurs de lys vectorielles (`Path`).
+        - Cadre double filet avec coins ornés s'adaptant exactement aux bords sans aucun rognage ni déformation.
+    - Utiliser `Bitmap.Config.RGB_565` lorsque le fond est opaque (`alpha == 1f`) et `Bitmap.Config.ARGB_8888` uniquement lorsque l'utilisateur active une transparence (ex. *Verre Givré*), en respectant systématiquement `calculateWidgetMemoryCapBytes(context)` (Android 17 / API 37).
+    - Supprimer `res/drawable/widget_background.png` après validation visuelle du rendu `Canvas`.
+- **Conséquences** :
+    - Zéro déformation quel que soit le redimensionnement du widget (2×1, 4×1, 4×2…), fleurs de lys parfaitement nettes et contrastées, colorisation libre par l'utilisateur, et réduction d'environ **10 Mo** sur le poids de l'APK/AAB.
+
+## ADR-008 : Personnalisation des Skins, Polices Système & Couleurs du Widget (Phase 4)
+- **Date** : 2026-12-13
+- **Statut** : Accepté *(à implémenter en Phase 4)*
+- **Contexte** : L'utilisateur souhaite changer le skin du widget depuis les Paramètres, avec des thèmes prédéterminés, le choix de la police (système) et des couleurs libres.
+- **Décision** :
+    1. **6 skins prédéterminés + mode `CUSTOM`** : *Enluminure Royale* (défaut), *Parchemin d'Abbaye*, *Pourpre Impérial*, *Émeraude & Or*, *Minimaliste Moderne*, *Verre Givré*. Sélectionner un preset pré-remplit les réglages ; modifier ensuite une couleur, une police, l'opacité ou un ornement bascule automatiquement l'identifiant actif en `CUSTOM`.
+    2. **5 polices embarquées/système (pas d'import de `.ttf` externe)** : Conserver `R.font.medieval_font` (`MEDIEVAL`) + 4 familles natives Android (`SERIF`, `SANS_SERIF`, `CURSIVE`, `MONOSPACE`). Aucun poids APK supplémentaire, pas de friction SAF, rendu 100 % fiable via `Canvas`.
+    3. **Stockage & Sync Glance** : Persister `WidgetSkinConfig` dans `UserPreferencesRepository` (DataStore `user_preferences`), et propager ses valeurs (ainsi que `KEY_REVISION`) dans `PreferencesGlanceStateDefinition` via `SaintWidget.pushWidgetUpdate()` à chaque modification afin d'assurer un rafraîchissement instantané du widget sur l'écran d'accueil.
+- **Conséquences** :
+    - Personnalisation riche et immédiate avec aperçu en direct dans `MainScreen`, sans alourdir l'application ni casser les garde-fous Glance/SDK 37 (ADR-004 & ADR-005).
